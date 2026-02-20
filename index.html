@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ClubYa - Red Social Deportiva</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="logo">ClubYa</div>
+            <div class="actions">
+                <button id="top-auth-btn" class="top-auth-btn">Entrar</button>
+                <ion-icon name="notifications-outline"></ion-icon>
+                <ion-icon name="paper-plane-outline"></ion-icon>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <!-- Home Feed Section -->
+            <section id="home-feed" class="active-section">
+                <!-- Stories -->
+                <div class="stories-container">
+                    <div class="story add-story">
+                        <div class="story-ring">
+                            <ion-icon name="add"></ion-icon>
+                        </div>
+                        <span>Tu historia</span>
+                    </div>
+                    <!-- Mock Stories will be injected here -->
+                </div>
+
+                <div id="spotlight-container" class="spotlight-strip"></div>
+
+                <!-- Feed Posts -->
+                <div id="feed-container">
+                    <!-- Posts will be injected here -->
+                </div>
+            </section>
+
+            <!-- Discovery/Vitrina Section -->
+            <section id="discovery-section">
+                <div class="search-bar">
+                    <ion-icon name="search-outline"></ion-icon>
+                    <input type="text" placeholder="Buscar jugadores, clubes...">
+                </div>
+                <div class="discovery-filters">
+                    <label><input type="checkbox" id="filter-available"> Solo jugadores libres</label>
+                    <label>Edad min <input type="number" id="filter-min-age" min="10" max="45" placeholder="15"></label>
+                    <label>Edad max <input type="number" id="filter-max-age" min="10" max="45" placeholder="23"></label>
+                    <label>Pie
+                        <select id="filter-foot">
+                            <option value="">Todos</option>
+                            <option value="derecho">Derecho</option>
+                            <option value="izquierdo">Izquierdo</option>
+                            <option value="ambidiestro">Ambidiestro</option>
+                        </select>
+                    </label>
+                    <button id="apply-filters" class="chip active">Aplicar</button>
+                </div>
+
+                <div class="discovery-categories">
+                    <button class="chip active">Destacados</button>
+                    <button class="chip">Recientes</button>
+                    <button class="chip">Delanteros</button>
+                    <button class="chip">Defensas</button>
+                </div>
+
+                <div id="showcase-grid" class="grid-container">
+                    <!-- Showcase items injected here -->
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile-section">
+                <!-- Profile content injected here -->
+            </section>
+
+            <!-- Inbox Section -->
+            <section id="inbox-section">
+                <div class="section-header">
+                    <h3>Mensajes recibidos</h3>
+                </div>
+                <div id="inbox-container" class="inbox-list"></div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active" data-target="home-feed">
+                <ion-icon name="home-outline"></ion-icon>
+                <ion-icon name="home" class="active-icon"></ion-icon>
+            </a>
+            <a href="#" class="nav-item" data-target="discovery-section">
+                <ion-icon name="search-outline"></ion-icon>
+                <ion-icon name="search" class="active-icon"></ion-icon>
+            </a>
+            <a href="#" class="nav-item add-post-btn">
+                <div class="plus-circle">
+                    <ion-icon name="add"></ion-icon>
+                </div>
+            </a>
+            <a href="#" class="nav-item" data-target="inbox-section">
+                <ion-icon name="stats-chart-outline"></ion-icon>
+                <ion-icon name="stats-chart" class="active-icon"></ion-icon>
+            </a>
+            <a href="#" class="nav-item" data-target="profile-section">
+                <div class="profile-thumb">
+                    <img src="https://i.pravatar.cc/150?u=me" alt="Profile">
+                </div>
+            </a>
+        </nav>
+    </div>
+    <div id="auth-modal" class="modal hidden"></div>
+    <div id="post-modal" class="modal hidden"></div>
+    <div id="player-modal" class="modal hidden"></div>
+    <div id="toast" class="toast hidden"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>

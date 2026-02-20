@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClubYa - Desktop</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="app" class="desktop-view">
+        <!-- Left Sidebar -->
+        <aside class="desktop-sidebar">
+            <div>
+                <div class="logo" style="margin-bottom: 20px; font-size: 1.8rem;">ClubYa</div>
+                <nav class="desktop-nav">
+                    <a href="#" class="desktop-nav-item active" data-target="home-feed">
+                        <ion-icon name="home-outline"></ion-icon> Inicio
+                    </a>
+                    <a href="#" class="desktop-nav-item" data-target="discovery-section">
+                        <ion-icon name="search-outline"></ion-icon> Vitrina
+                    </a>
+                    <a href="#" class="desktop-nav-item" data-target="inbox-section">
+                        <ion-icon name="chatbubble-ellipses-outline"></ion-icon> Mensajes
+                    </a>
+                    <a href="#" class="desktop-nav-item" data-target="profile-section">
+                        <ion-icon name="person-outline"></ion-icon> Perfil
+                    </a>
+                </nav>
+            </div>
+
+            <a href="#" class="desktop-nav-item" style="color: var(--accent-secondary);">
+                <ion-icon name="log-out-outline"></ion-icon> Cerrar Sesión
+            </a>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="main-content">
+            <!-- Reuse existing structure -->
+            <section id="home-feed" class="active-section">
+                <!-- Stories -->
+                <div class="stories-container" style="border-bottom:1px solid var(--border-color); padding: 24px 16px;">
+                    <div class="story add-story">
+                        <div class="story-ring">
+                            <ion-icon name="add"></ion-icon>
+                        </div>
+                        <span>Tu historia</span>
+                    </div>
+                </div>
+                <div id="spotlight-container" class="spotlight-strip"></div>
+
+                <div id="feed-container">
+                    <!-- Posts injected by JS -->
+                </div>
+            </section>
+
+            <!-- Discovery/Vitrina Section -->
+            <section id="discovery-section">
+                <div class="search-bar">
+                    <ion-icon name="search-outline"></ion-icon>
+                    <input type="text" placeholder="Buscar jugadores, clubes...">
+                </div>
+                <div class="discovery-filters">
+                    <label><input type="checkbox" id="filter-available"> Solo jugadores libres</label>
+                    <label>Edad min <input type="number" id="filter-min-age" min="10" max="45" placeholder="15"></label>
+                    <label>Edad max <input type="number" id="filter-max-age" min="10" max="45" placeholder="23"></label>
+                    <label>Pie
+                        <select id="filter-foot">
+                            <option value="">Todos</option>
+                            <option value="derecho">Derecho</option>
+                            <option value="izquierdo">Izquierdo</option>
+                            <option value="ambidiestro">Ambidiestro</option>
+                        </select>
+                    </label>
+                    <button id="apply-filters" class="chip active">Aplicar</button>
+                </div>
+                <div class="discovery-categories">
+                    <button class="chip active">Destacados</button>
+                    <button class="chip">Recientes</button>
+                    <button class="chip">Delanteros</button>
+                    <button class="chip">Defensas</button>
+                </div>
+                <!-- ... reused structure ... -->
+                <div id="showcase-grid" class="grid-container">
+                    <!-- Showcase items injected here -->
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile-section">
+                <!-- Profile content injected here -->
+            </section>
+
+            <section id="inbox-section">
+                <div class="section-header">
+                    <h3>Mensajes recibidos</h3>
+                </div>
+                <div id="inbox-container" class="inbox-list"></div>
+            </section>
+        </main>
+
+        <!-- Right Widgets -->
+        <aside class="right-sidebar">
+            <div class="widget">
+                <h3>Tendencias para ti</h3>
+                <div style="display:flex; flex-direction:column; gap:16px;">
+                    <div style="font-size:0.9rem;">
+                        <span style="color:var(--text-secondary); font-size:0.75rem;">Deportes • En vivo</span>
+                        <div style="font-weight:600;">Final Sub-17 Nacional</div>
+                        <span style="color:var(--text-secondary); font-size:0.75rem;">2,403 posts</span>
+                    </div>
+                    <div style="font-size:0.9rem;">
+                        <span style="color:var(--text-secondary); font-size:0.75rem;">Talentos • Viral</span>
+                        <div style="font-weight:600;">#NuevaPromesa</div>
+                        <span style="color:var(--text-secondary); font-size:0.75rem;">15.2K posts</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h3>A quién seguir</h3>
+                <div style="display:flex; gap:10px; align-items:center; margin-bottom:12px;">
+                    <img src="https://i.pravatar.cc/150?u=scout1" style="width:40px; height:40px; border-radius:50%;">
+                    <div>
+                        <div style="font-weight:600; font-size:0.9rem;">Scout Pro</div>
+                        <div style="font-size:0.8rem; color:var(--text-secondary);">@scout_pro</div>
+                    </div>
+                    <button
+                        style="margin-left:auto; background:white; color:black; border:none; padding:6px 12px; border-radius:20px; font-weight:600; cursor:pointer;">Seguir</button>
+                </div>
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <img src="https://i.pravatar.cc/150?u=club2" style="width:40px; height:40px; border-radius:50%;">
+                    <div>
+                        <div style="font-weight:600; font-size:0.9rem;">Club Norte</div>
+                        <div style="font-size:0.8rem; color:var(--text-secondary);">@clubnorte</div>
+                    </div>
+                    <button
+                        style="margin-left:auto; background:white; color:black; border:none; padding:6px 12px; border-radius:20px; font-weight:600; cursor:pointer;">Seguir</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+    <div id="auth-modal" class="modal hidden"></div>
+    <div id="post-modal" class="modal hidden"></div>
+    <div id="player-modal" class="modal hidden"></div>
+    <div id="toast" class="toast hidden"></div>
+    <script src="script.js"></script>
+    <script>
+        // Desktop Navigation Logic Override
+        const desktopNavItems = document.querySelectorAll('.desktop-nav-item');
+        const desktopSections = document.querySelectorAll('section');
+        desktopNavItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                const targetId = item.getAttribute('data-target');
+                if (targetId) {
+                    e.preventDefault();
+                    // Remove active class
+                    desktopNavItems.forEach(nav => nav.classList.remove('active'));
+                    item.classList.add('active');
+
+                    // Specific logic for sections
+                    desktopSections.forEach(section => {
+                        section.classList.remove('active-section');
+                        if (section.id === targetId) {
+                            section.classList.add('active-section');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
